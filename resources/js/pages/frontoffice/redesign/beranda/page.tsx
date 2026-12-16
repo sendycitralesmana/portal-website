@@ -3,14 +3,15 @@ import MainLayout from "../layout/main";
 import SocialMediaSection from "./sosial-media";
 import { Head } from "@inertiajs/react";
 import { SosialMedia } from "@/types/sosial-media";
-import SorotPratinjau from "./sorot-pratinjau";
+// import SorotPratinjau from "./sorot-pratinjau";
 import HeroCarousel from "./hero";
 import Alert from "./alert";
 import Tablist from "./tablist";
-import PermohonanPengajuanPerlindungan from "./permohonan-pengajuan-perlindungan";
+// import PermohonanPengajuanPerlindungan from "./permohonan-pengajuan-perlindungan";
 import VideoSection from "./video-section";
-import AplikasiSection from "./aplikasi";
+// import AplikasiSection from "./aplikasi";
 import LayananSection from "./layanan";
+// import SurveyDigitalSection from "./survey-digital";
 
 interface Post {
   id: number
@@ -70,6 +71,7 @@ const BerandaPage = ({ sosialMedias, videoInfos, siaranPers, informasis, beritas
       <VideoSection videoInfos={videoInfos} />
       <LayananSection layanans={layanans}/>
       <SocialMediaSection sosialMedias={sosialMedias} />
+      {/* <SurveyDigitalSection /> */}
     </div>
   );
 };

@@ -22,7 +22,7 @@ class SosialMediaRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'platform' => 'required|in:instagram,tiktok,youtube',
+            'platform' => 'required|in:instagram,tiktok,youtube,facebook',
             'embed_url' => 'required',
         ];
     }

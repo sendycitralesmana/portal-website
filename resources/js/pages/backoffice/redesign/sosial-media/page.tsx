@@ -116,8 +116,8 @@ const SosialMediaPage = (props: any) => {
                                             </Button>
                                         </TableHead>
                                         <TableHead>
-                                            <Button variant="ghost" onClick={() => onSortable('created_at')}>
-                                                Dibuat Pada
+                                            <Button variant="ghost" onClick={() => onSortable('updated_at')}>
+                                                Diubah Pada
                                                 <IconArrowsDownUp className="ml-2 size-4" />
                                             </Button>
                                         </TableHead>
@@ -160,7 +160,7 @@ const SosialMediaPage = (props: any) => {
 
                                                     <TableCell>{item.platform}</TableCell>
                                                     <TableCell>{item.embed_url}</TableCell>
-                                                    <TableCell>{item.created_at}</TableCell>
+                                                    <TableCell>{item.updated_at}</TableCell>
 
                                                     <TableCell>
                                                         <div className="flex gap-2">
@@ -237,7 +237,7 @@ const SosialMediaPage = (props: any) => {
                                         <div className="mt-3 space-y-2 text-sm">
                                             <p><strong>Platform:</strong> {item.platform}</p>
                                             <p><strong>Embed URL:</strong> {item.embed_url}</p>
-                                            <p><strong>Dibuat:</strong> {item.created_at}</p>
+                                            <p><strong>Diubah:</strong> {item.updated_at}</p>
                                         </div>
                                     </div>
                                 ))

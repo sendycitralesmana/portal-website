@@ -32,7 +32,7 @@ class SosialMediaRedesignBackController extends Controller
                 request()->field && request()->direction,
                 fn ($query) => $query->orderBy(request()->field, request()->direction)
             )
-            ->orderBy('created_at', 'asc')
+            ->orderBy('id', 'asc')
             ->paginate(request()->load ?? 10)
             ->withQueryString();
 
@@ -72,6 +72,10 @@ class SosialMediaRedesignBackController extends Controller
 
                 case 'youtube':
                     $embedUrl = "https://www.youtube.com/embed/{$id}";
+                    break;
+
+                case 'facebook':
+                    $embedUrl = "https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/{$id}";
                     break;
 
                 default:
@@ -130,6 +134,10 @@ class SosialMediaRedesignBackController extends Controller
 
                 case 'youtube':
                     $embedUrl = "https://www.youtube.com/embed/{$embedId}";
+                    break;
+
+                case 'facebook':
+                    $embedUrl = "https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/reel/{$embedId}";
                     break;
 
                 default:
