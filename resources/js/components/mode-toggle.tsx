@@ -1,43 +1,3 @@
-// import { Monitor, Moon, Sun } from "lucide-react"
-
-// import { Button } from "@/components/ui/button"
-// import {
-//   DropdownMenu,
-//   DropdownMenuContent,
-//   DropdownMenuItem,
-//   DropdownMenuTrigger,
-// } from "@/components/ui/dropdown-menu"
-// import { useTheme } from "@/components/theme-provider"
-
-// export function ModeToggle() {
-//   const { setTheme } = useTheme()
-
-//   return (
-//     <DropdownMenu>
-//       <DropdownMenuTrigger asChild>
-//         <Button variant="outline" size="icon">
-//           <Sun className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90 text-[color:var(--primary-navy)] dark:text-white" />
-//           <Moon className="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0 text-[color:var(--primary-navy)] dark:text-white" />
-//           <span className="sr-only text-[color:var(--primary-navy)] dark:text-white">Toggle theme</span>
-//         </Button>
-//       </DropdownMenuTrigger>
-//       <DropdownMenuContent align="end" className="text-[color:var(--primary-navy)] dark:text-white font-semibold">
-//         <DropdownMenuItem onClick={() => setTheme("light")} className="cursor-pointer">
-//           <Sun className="w-4 h-4 mr-2" />
-//           Terang
-//         </DropdownMenuItem>
-//         <DropdownMenuItem onClick={() => setTheme("dark")} className="cursor-pointer">
-//           <Moon className="w-4 h-4 mr-2" />
-//           Gelap
-//         </DropdownMenuItem>
-//         <DropdownMenuItem onClick={() => setTheme("system")} className="cursor-pointer">
-//           <Monitor className="w-4 h-4 mr-2" />
-//           Sistem
-//         </DropdownMenuItem>
-//       </DropdownMenuContent>
-//     </DropdownMenu>
-//   )
-// }
 
 import { Monitor, Moon, Sun } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -65,27 +25,27 @@ export function ModeToggle({ transparent = false }: ModeToggleProps) {
           variant="outline"
           size="icon"
           className={cn(
-            "transition-all duration-300",
+            "h-10 w-10 rounded-full border shadow-md transition-all duration-300",
             transparent
-              ? "bg-white/10 border-white/20 text-slate-200 backdrop-blur-md hover:bg-white/20"
-              : ""
+              ? "border-white/80 bg-white/90 backdrop-blur-md hover:bg-white hover:shadow-lg"
+              : "border-border bg-background hover:bg-muted"
           )}
         >
           <Sun
             className={cn(
-              "h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90",
+              "h-[1.25rem] w-[1.25rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90",
               transparent
-                ? "text-slate-200"
-                : "text-[color:var(--primary-navy)] dark:text-white"
+                ? "text-amber-500 drop-shadow-[0_1px_2px_rgba(180,83,9,0.25)]"
+                : "text-amber-500"
             )}
           />
 
           <Moon
             className={cn(
-              "absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0",
+              "absolute h-[1.25rem] w-[1.25rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0",
               transparent
-                ? "text-slate-200"
-                : "text-[color:var(--primary-navy)] dark:text-white"
+                ? "text-indigo-600 drop-shadow-[0_1px_2px_rgba(49,46,129,0.25)]"
+                : "text-indigo-500 dark:text-indigo-300"
             )}
           />
 
@@ -97,20 +57,29 @@ export function ModeToggle({ transparent = false }: ModeToggleProps) {
 
       <DropdownMenuContent
         align="end"
-        className="text-[color:var(--primary-navy)] dark:text-white font-semibold"
+        className="min-w-[150px] border-border bg-background font-semibold text-[color:var(--primary-navy)] shadow-lg dark:text-white"
       >
-        <DropdownMenuItem onClick={() => setTheme("light")} className="cursor-pointer">
-          <Sun className="w-4 h-4 mr-2" />
+        <DropdownMenuItem
+          onClick={() => setTheme("light")}
+          className="cursor-pointer"
+        >
+          <Sun className="mr-2 h-4 w-4 text-amber-500" />
           Terang
         </DropdownMenuItem>
 
-        <DropdownMenuItem onClick={() => setTheme("dark")} className="cursor-pointer">
-          <Moon className="w-4 h-4 mr-2" />
+        <DropdownMenuItem
+          onClick={() => setTheme("dark")}
+          className="cursor-pointer"
+        >
+          <Moon className="mr-2 h-4 w-4 text-indigo-500 dark:text-indigo-300" />
           Gelap
         </DropdownMenuItem>
 
-        <DropdownMenuItem onClick={() => setTheme("system")} className="cursor-pointer">
-          <Monitor className="w-4 h-4 mr-2" />
+        <DropdownMenuItem
+          onClick={() => setTheme("system")}
+          className="cursor-pointer"
+        >
+          <Monitor className="mr-2 h-4 w-4 text-slate-500 dark:text-slate-300" />
           Sistem
         </DropdownMenuItem>
       </DropdownMenuContent>

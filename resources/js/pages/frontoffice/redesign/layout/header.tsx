@@ -52,8 +52,7 @@ const layananInformasiMenuItems: MenuItem[] = [
     {
         label: 'Informasi Publik (PPID)',
         href: 'https://e-ppid.lpsk.go.id/',
-        description:
-            'Pejabat Pembina Informasi dan Dokumentasi.',
+        description: 'Pejabat Pembina Informasi dan Dokumentasi.',
         external: true,
     },
     {
@@ -112,8 +111,7 @@ const profilMenuItems: MenuItem[] = [
     {
         label: 'Perwakilan Daerah',
         href: '/profil/perwakilan-daerah',
-        description:
-            'Informasi mengenai perwakilan LPSK di berbagai daerah yang memberikan akses layanan perlindungan saksi dan korban secara lebih dekat.',
+        description: 'Informasi mengenai perwakilan LPSK di berbagai daerah yang memberikan akses layanan perlindungan saksi dan korban secara lebih dekat.',
     },
 ];
 
@@ -121,14 +119,12 @@ const tugasFungsiMenuItems: MenuItem[] = [
     {
         label: 'Tugas',
         href: '/tugas-fungsi/tugas',
-        description:
-            'Informasi mengenai tugas utama LPSK dalam memberikan perlindungan dan bantuan kepada saksi dan korban sesuai dengan ketentuan peraturan perundang-undangan.',
+        description: 'Informasi mengenai tugas utama LPSK dalam memberikan perlindungan dan bantuan kepada saksi dan korban sesuai dengan ketentuan peraturan perundang-undangan.',
     },
     {
         label: 'Fungsi',
         href: '/tugas-fungsi/fungsi',
-        description:
-            'Penjelasan mengenai fungsi LPSK dalam melaksanakan perlindungan dan pemenuhan hak saksi dan korban dalam proses peradilan pidana.',
+        description: 'Penjelasan mengenai fungsi LPSK dalam melaksanakan perlindungan dan pemenuhan hak saksi dan korban dalam proses peradilan pidana.',
     },
     {
         label: 'Kewenangan',
@@ -143,14 +139,12 @@ const tugasFungsiMenuItems: MenuItem[] = [
     {
         label: 'Tingkat Keseriusan Tindak Pidana',
         href: '/tugas-fungsi/tingkat-keseriusan-tindak-pidana',
-        description:
-            'Informasi mengenai tingkat keseriusan tindak pidana yang menjadi salah satu pertimbangan dalam pemberian perlindungan kepada saksi dan korban.',
+        description: 'Informasi mengenai tingkat keseriusan tindak pidana yang menjadi salah satu pertimbangan dalam pemberian perlindungan kepada saksi dan korban.',
     },
     {
         label: 'Program Pelindungan',
         href: '/tugas-fungsi/program-pelindungan',
-        description:
-            'Informasi mengenai berbagai program dan bentuk perlindungan yang diberikan LPSK untuk menjamin keamanan dan pemenuhan hak saksi dan korban.',
+        description: 'Informasi mengenai berbagai program dan bentuk perlindungan yang diberikan LPSK untuk menjamin keamanan dan pemenuhan hak saksi dan korban.',
     },
 ];
 
@@ -203,10 +197,10 @@ const publikasiMenuItems: MenuItem[] = [
     {
         label: 'Statistik',
         href: '/statistik',
-        description:
-            'Data dan statistik terkait layanan, perlindungan, serta berbagai informasi kinerja LPSK yang dapat digunakan sebagai bahan informasi publik.',
+        description: 'Data dan statistik terkait layanan, perlindungan, serta berbagai informasi kinerja LPSK yang dapat digunakan sebagai bahan informasi publik.',
     },
 ];
+
 
 export default function Header() {
     const [activeMenu, setActiveMenu] = useState<string | null>(null);
@@ -269,6 +263,7 @@ export default function Header() {
                 return [];
         }
     };
+
     const [scrolled, setScrolled] = useState(false);
     const isTransparent = isHome && !scrolled;
 
@@ -340,7 +335,7 @@ export default function Header() {
                     isHome
                         ? scrolled
                             ? 'border-border bg-white/80 text-slate-700 shadow-sm backdrop-blur-md dark:bg-slate-900/80 dark:text-slate-200'
-                            : 'border-transparent bg-transparent text-slate-200'
+                            : 'border-transparent bg-transparent text-[#FFF8E7]'
                         : 'border-border bg-white/80 text-slate-700 shadow-sm backdrop-blur-md dark:bg-slate-900/80 dark:text-slate-200'
                 }`}
             >
@@ -354,7 +349,6 @@ export default function Header() {
                         </div>
 
                         {/* DESKTOP MENU */}
-                        {/* <nav className="absolute left-1/2 hidden h-full -translate-x-1/2 items-center gap-14 font-bold xl:flex"> */}
                         <nav className="absolute left-[45%] hidden h-full -translate-x-1/2 items-center gap-12 font-bold xl:flex">
                             {menus.map((menu) =>
                                 menu === 'Beranda' ? (
@@ -364,7 +358,9 @@ export default function Header() {
                                         onClick={closeMenu}
                                         className={cn(
                                             'tracking-widest flex h-full items-center border-transparent uppercase transition-colors duration-200 hover:border-amber-500 hover:text-amber-500',
-                                            isTransparent ? 'text-slate-200' : 'text-slate-800 dark:text-slate-200',
+                                            isTransparent
+                                                ? 'text-white/95 drop-shadow-[0_1px_3px_rgba(0,0,0,0.75)]'
+                                                : 'text-slate-800 dark:text-slate-200',
                                         )}
                                     >
                                         {menu}
@@ -375,8 +371,12 @@ export default function Header() {
                                         onClick={() => toggleMenu(menu)}
                                         className={cn(
                                             'tracking-widest flex h-full cursor-pointer items-center border-b-2 uppercase transition-colors duration-200',
-                                            isTransparent ? 'text-slate-200' : 'text-slate-800 dark:text-slate-200',
-                                            activeMenu === menu ? 'border-amber-500 text-amber-500' : 'border-transparent hover:text-amber-500',
+                                            isTransparent
+                                                ? 'text-white/95 drop-shadow-[0_1px_3px_rgba(0,0,0,0.75)]'
+                                                : 'text-slate-800 dark:text-slate-200',
+                                            activeMenu === menu
+                                                ? 'border-amber-500 text-amber-500'
+                                                : 'border-transparent hover:text-amber-500',
                                         )}
                                     >
                                         {menu}
@@ -393,7 +393,9 @@ export default function Header() {
                                         size={16}
                                         className={cn(
                                             'absolute top-1/2 left-3 z-10 -translate-y-1/2 transition-all duration-300',
-                                            isTransparent ? 'text-slate-200 drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]' : 'text-muted-foreground',
+                                            isTransparent
+                                                ? 'text-[#17365D]'
+                                                : 'text-muted-foreground',
                                         )}
                                     />
 
@@ -405,7 +407,7 @@ export default function Header() {
                                         className={cn(
                                             'w-[280px] rounded-full border py-2 pr-4 pl-9 text-sm transition-all duration-300 focus:ring-2 focus:ring-amber-500 focus:outline-none',
                                             isTransparent
-                                                ? 'border-white/20 bg-white/10 text-slate-200 placeholder-white/70 backdrop-blur-md'
+                                                ? 'border-white/70 bg-white/90 text-[#17365D] placeholder:text-slate-500 shadow-md backdrop-blur-md'
                                                 : 'bg-muted border-border text-slate-900 dark:text-slate-200',
                                         )}
                                     />
@@ -456,11 +458,23 @@ export default function Header() {
 
                         {/* MOBILE ACTION */}
                         <div className="ml-auto flex items-center gap-2 xl:hidden">
-                            <button onClick={() => setMobileSearchOpen(true)} className="p-2">
+                            <button
+                                onClick={() => setMobileSearchOpen(true)}
+                                className={cn(
+                                    'p-2',
+                                    isTransparent && 'text-white/95 drop-shadow-[0_1px_3px_rgba(0,0,0,0.75)]',
+                                )}
+                            >
                                 <Search size={22} />
                             </button>
 
-                            <button onClick={() => setMobileOpen(!mobileOpen)} className="p-2">
+                            <button
+                                onClick={() => setMobileOpen(!mobileOpen)}
+                                className={cn(
+                                    'p-2',
+                                    isTransparent && 'text-white/95 drop-shadow-[0_1px_3px_rgba(0,0,0,0.75)]',
+                                )}
+                            >
                                 {mobileOpen ? <X size={24} /> : <Menu size={24} />}
                             </button>
                         </div>
@@ -471,8 +485,8 @@ export default function Header() {
                 {activeMenu && (
                     <div className="absolute top-20 right-0 left-0 flex hidden justify-center text-slate-700 md:flex dark:text-slate-200">
                         <div className="bg-background border-border w-full max-w-7xl overflow-hidden rounded-b-2xl border shadow-xl">
-                            <div className="flex items-center justify-between border-b-2 border-amber-400 bg-gradient-to-r from-red-900 to-red-700 px-6 py-3 text-slate-200">
-                                <span className="text-sm font-bold">{activeMenu}</span>
+                            <div className="border-b-2 border-amber-400 bg-gradient-to-r from-red-900 to-red-700 px-6 py-3 text-sm font-bold text-slate-200 flex items-center justify-between">
+                                <span>{activeMenu}</span>
                                 <button className="cursor-pointer rounded-2xl border-2 border-amber-400" onClick={closeMenu}>
                                     <X size={16} />
                                 </button>
@@ -540,7 +554,9 @@ export default function Header() {
                                             </div>
 
                                             {/* Judul */}
-                                            <p className="mb-4 text-3xl font-bold text-slate-800 dark:text-slate-100">{hoveredMenuItem.label}</p>
+                                            <p className="mb-4 text-3xl font-bold text-slate-800 dark:text-slate-100">
+                                                {hoveredMenuItem.label}
+                                            </p>
 
                                             {/* Deskripsi */}
                                             <p className="max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
@@ -592,7 +608,9 @@ export default function Header() {
                     <div className="flex-1 overflow-y-auto px-4 pb-6">
                         {search.length > 0 && (
                             <>
-                                <div className="border-border border-b py-3 text-xs font-bold text-slate-500 uppercase">Hasil Pencarian</div>
+                                <div className="border-border border-b py-3 text-xs font-bold text-slate-500 uppercase">
+                                    Hasil Pencarian
+                                </div>
 
                                 {searching ? (
                                     <div className="flex items-center justify-center gap-2 py-10 text-sm text-slate-500">
@@ -618,7 +636,9 @@ export default function Header() {
                                         </Link>
                                     ))
                                 ) : (
-                                    <div className="py-6 text-center text-sm text-slate-500">Tidak ditemukan hasil.</div>
+                                    <div className="py-6 text-center text-sm text-slate-500">
+                                        Tidak ditemukan hasil.
+                                    </div>
                                 )}
                             </>
                         )}
@@ -641,6 +661,7 @@ export default function Header() {
                             </div>
                         </div>
                     </div>
+
                     {/* MENU LIST */}
                     {menus.map((menu) => {
                         if (menu === 'Beranda') {
@@ -714,3 +735,4 @@ export default function Header() {
         </>
     );
 }
+
