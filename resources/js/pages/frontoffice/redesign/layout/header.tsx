@@ -405,7 +405,7 @@ export default function Header() {
                                         onFocus={() => setShowSearch(true)}
                                         placeholder="Cari publikasi..."
                                         className={cn(
-                                            'w-[280px] rounded-full border py-2 pr-4 pl-9 text-sm transition-all duration-300 focus:ring-2 focus:ring-amber-500 focus:outline-none',
+                                            'w-[280px] rounded-full border py-2 pr-4 pl-9 !text-base !font-medium !tracking-[0.09em] transition-all duration-300 focus:ring-2 focus:ring-amber-500 focus:outline-none placeholder:!text-sm placeholder:!tracking-[0.06em]',
                                             isTransparent
                                                 ? 'border-white/70 bg-white/90 text-[#17365D] placeholder:text-slate-500 shadow-md backdrop-blur-md'
                                                 : 'bg-muted border-border text-slate-900 dark:text-slate-200',
